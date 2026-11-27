@@ -1,0 +1,26 @@
+{% extends "network/layout.html" %}
+{% load static %}
+
+{% block body %}
+    <div id="error" class="alert alert-danger"></div>
+    <div id="message" class="alert alert-success"></div>
+    <div id="new-post">
+        <h3>New Post</h3>
+        <form id="post_form" method="post">
+        <p id="csrf_token">{% csrf_token %}</p>
+        <textarea name="content" id="content"></textarea><br>
+        <button type="submit" id="post_btn" disabled>Post</button>
+        </form>
+    </div>
+
+    <div id="all_posts">
+        
+    </div>
+<nav aria-label="Page navigation example">
+    <div class="pagination"></div>
+</nav>   
+{% endblock %}
+     {% block script %}
+<script src="{% static 'network/index.js' %}"></script>
+        {% endblock %}
+

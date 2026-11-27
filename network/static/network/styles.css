@@ -1,0 +1,37 @@
+body{
+    margin: 1%;
+    background-image: linear-gradient(to left,rgb(200, 231, 244), #fff, rgb(200, 231, 244));
+
+}
+*{
+    margin: 10px auto;
+    text-align: center;  
+}
+#all_posts div, #user-view div{
+    padding: 5px 0;
+    border: 3px solid rgb(142, 196, 218);
+    border-radius: 5px;
+    width: 400px;   
+}
+.nav-link, .like:hover, li{
+    cursor: pointer;
+}
+#error, #message{
+    display: none;
+}
+a, .page-link{
+    color: black;
+}
+a:hover{
+    color: rgb(116, 160, 199);
+}
+nav ul li{
+    margin: 0;
+}
+button{
+    border-radius: 7px;
+    border: solid 1px rgb(0, 61, 111);
+    padding: 3px 10px;
+    background-color: #eaeaea;
+
+}

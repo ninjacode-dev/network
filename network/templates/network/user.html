@@ -1,0 +1,48 @@
+{% extends "network/layout.html" %}
+{% load static %}
+
+{% block body %}
+    <div id="user-view">
+   <h2>{{userx.user}}</h2>
+        <p>{{userx.bio}}</p>
+
+
+            <p id="csrf_token">{% csrf_token %}</p>
+        {% if userx.id != request.user.id %}<button id="follow">{% if request.user.id in userx.followers %}Unfollow{% else %}Follow{% endif %} </button>{% endif %}
+        
+        <span>Followers: <span id="followers">{{userx.followers|length}}</span></span>
+        <span>Following: {{userx.follows|length}}</span>
+      
+        {% for post in posts %}
+         <div>
+        <h4>{{post.user}}</h4>
+         <p id="{{post.id}}">{{post.content}}</p> 
+         <p>{{post.created}}</p>
+         <p onclick="{like('{{post.id}}')}"><span class="like" id="symbol{{post.id}}">{% if request.user.id in post.likes %}🎔{% else %}♡{% endif %}</span><span id="likes{{post.id}}">{{post.likes|length}}</span> </p> 
+         {% if userx.id == request.user.id %}<button onclick="{this.style.display ='none'; this.blur(); edit('{{post.id}}')}">Edit</button>{% endif %}
+        </div>
+        {% endfor %}
+<nav aria-label="Page navigation example">
+  <ul class="pagination justify-content-center">
+    <li class="page-item">
+        {% if posts.has_previous %}
+      <a class="page-link" href="?page={{ posts.previous_page_number }}" tabindex="-1" aria-disabled="true">Previous</a>
+        {% endif %}
+    </li>
+    <li class="page-item"><a class="page-link" href="#">Page {{ posts.number }} of {{ posts.paginator.num_pages }} </a></li>
+    <li class="page-item">
+        {% if posts.has_next %}
+      <a class="page-link" href="?page={{ posts.next_page_number }}">Next</a>
+        {% endif %}
+    </li>
+  </ul>
+</nav>
+{% endblock %}
+     {% block script %}
+     <script>
+ const userx = "{{userx.id}}";
+     </script>
+<script src="{% static 'network/user.js' %}">
+   
+</script>
+        {% endblock %}
